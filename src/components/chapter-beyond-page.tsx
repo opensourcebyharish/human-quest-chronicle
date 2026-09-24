@@ -11,8 +11,14 @@ import {
 import { Link } from "@tanstack/react-router";
 
 import beyondHero from "@/assets/chapter-future.jpg";
-import beyondAstronomy from "@/assets/chapter-beginning.jpg";
-import beyondEarth from "@/assets/chapter-civilization.jpg";
+
+import skyImage from "@/assets/beyond-sky.jpg";
+import astronomyImage from "@/assets/beyond-astronomy.jpg";
+import rocketsImage from "@/assets/beyond-rockets.jpg";
+import orbitImage from "@/assets/beyond-orbit.webp";
+import moonImage from "@/assets/beyond-moon.webp";
+import robotsImage from "@/assets/beyond-robots.jpg";
+import cosmicImage from "@/assets/beyond-cosmic.jpg";
 
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
@@ -70,8 +76,8 @@ export function ChapterBeyondPage() {
         title={sections[0].title}
         body={sections[0].body}
         points={sections[0].points}
-        image={beyondAstronomy}
-        imageAlt="Atmospheric image representing ancient observation of the sky"
+        image={skyImage}
+        imageAlt="Night sky representing humanity's ancient observation of the heavens"
         icon={<Telescope className="h-6 w-6" />}
       />
 
@@ -84,8 +90,14 @@ export function ChapterBeyondPage() {
                 {sections[1].eyebrow}
               </p>
 
-              <div className="mt-8 font-display text-[7rem] leading-none text-foreground/5 sm:text-[11rem]">
-                ✦
+              <div className="mt-8 overflow-hidden border border-border/60">
+                <img
+                  src={astronomyImage}
+                  alt="Astronomical observation through a telescope"
+                  width={1600}
+                  height={1000}
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+                />
               </div>
             </div>
 
@@ -124,15 +136,18 @@ export function ChapterBeyondPage() {
         eyebrow={sections[2].eyebrow}
         title={sections[2].title}
         body={sections[2].body}
-        image={beyondHero}
-        imageAlt="Dark atmospheric image representing rocket technology"
+        image={rocketsImage}
+        imageAlt="Rocket technology representing humanity's first journeys beyond Earth"
         icon={<Rocket className="h-6 w-6" />}
         reverse
       />
 
       {/* ORBIT */}
       <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr]" data-reveal="up">
+        <div
+          className="grid gap-14 lg:grid-cols-[1fr_1.2fr]"
+          data-reveal="up"
+        >
           <div>
             <div className="flex items-center gap-3 text-highlight">
               <Satellite className="h-6 w-6" />
@@ -149,13 +164,15 @@ export function ChapterBeyondPage() {
               {sections[3].body}
             </p>
 
-            <div className="relative mt-12 flex aspect-[16/9] items-center justify-center overflow-hidden border border-border/60">
-              <div className="absolute h-52 w-52 rounded-full border border-border/70 sm:h-72 sm:w-72" />
-              <div className="absolute h-32 w-32 rounded-full border border-border/60 sm:h-48 sm:w-48" />
-              <div className="h-16 w-16 rounded-full border border-highlight/70 bg-highlight/10 sm:h-20 sm:w-20" />
-
-              <div className="absolute h-px w-full bg-border/40" />
-              <div className="absolute h-full w-px bg-border/40" />
+            <div className="relative mt-12 overflow-hidden border border-border/60">
+              <img
+                src={orbitImage}
+                alt="Earth viewed from orbit"
+                width={1600}
+                height={1000}
+                className="aspect-[16/9] w-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
             </div>
           </div>
         </div>
@@ -164,20 +181,36 @@ export function ChapterBeyondPage() {
       {/* MOON */}
       <section className="border-y border-border/50 bg-card/20">
         <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="max-w-5xl" data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[4].eyebrow}
-            </p>
+          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
+            <div data-reveal="left">
+              <p className="section-label text-highlight">
+                {sections[4].eyebrow}
+              </p>
 
-            <Moon className="mt-8 h-10 w-10 text-highlight" />
+              <Moon className="mt-8 h-10 w-10 text-highlight" />
 
-            <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
-              {sections[4].title}
-            </h2>
+              <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
+                {sections[4].title}
+              </h2>
 
-            <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[4].body}
-            </p>
+              <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
+                {sections[4].body}
+              </p>
+            </div>
+
+            <div
+              className="relative overflow-hidden"
+              data-reveal="right"
+            >
+              <img
+                src={moonImage}
+                alt="Human exploration of the Moon"
+                width={1600}
+                height={1000}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+            </div>
           </div>
         </div>
       </section>
@@ -187,8 +220,8 @@ export function ChapterBeyondPage() {
         eyebrow={sections[5].eyebrow}
         title={sections[5].title}
         body={sections[5].body}
-        image={beyondEarth}
-        imageAlt="Atmospheric landscape representing robotic exploration"
+        image={robotsImage}
+        imageAlt="Robotic spacecraft exploring another world"
         icon={<Rocket className="h-6 w-6" />}
       />
 
@@ -202,6 +235,16 @@ export function ChapterBeyondPage() {
               </p>
 
               <Globe2 className="mt-8 h-10 w-10 text-highlight" />
+
+              <div className="mt-10 overflow-hidden border border-border/60">
+                <img
+                  src={cosmicImage}
+                  alt="Earth seen within the vastness of space"
+                  width={1600}
+                  height={1000}
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+                />
+              </div>
             </div>
 
             <div data-reveal="right">

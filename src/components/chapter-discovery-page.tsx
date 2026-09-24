@@ -1,15 +1,21 @@
 import { type CSSProperties, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, Compass, Globe2, Lightbulb, Telescope } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-
-import discoveryHero from "@/assets/chapter-future.jpg";
-import discoveryKnowledge from "@/assets/chapter-civilization.jpg";
-import discoveryScience from "@/assets/chapter-beginning.jpg";
 
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
 import { discoveryContent } from "@/content/discovery";
 import { useCinematicMotion } from "@/hooks/use-cinematic-motion";
+
+import heroImage from "@/assets/chapter-civilization.jpg";
+
+// New Chapter 03 images
+import horizonImage from "@/assets/discovery-horizon.jpg";
+import navigationImage from "@/assets/discovery-navigation.jpg";
+import printingImage from "@/assets/discovery-printing.webp";
+import scienceImage from "@/assets/discovery-science.jpg";
+import globalImage from "@/assets/discovery-global.jpg";
+import questionsImage from "@/assets/discovery-questions.jpg";
 
 export function ChapterDiscoveryPage() {
   useCinematicMotion();
@@ -17,334 +23,414 @@ export function ChapterDiscoveryPage() {
   const sections = discoveryContent.sections;
 
   return (
-    <main className="bg-background text-foreground">
-      {/* HERO */}
-      <section className="relative flex min-h-screen items-end overflow-hidden">
+    <main id="top" className="overflow-clip bg-background text-foreground">
+      {/* =========================================================
+          HERO — EXISTING IMAGE PRESERVED
+      ========================================================= */}
+      <section
+        className="relative min-h-[760px] overflow-hidden lg:min-h-screen"
+        aria-labelledby="discovery-title"
+      >
         <img
-          src={discoveryHero}
-          alt="A dramatic landscape representing humanity looking beyond the known world"
-          width={1600}
-          height={1000}
-          className="absolute inset-0 h-full w-full object-cover"
           data-parallax="hero"
+          src={heroImage}
+          alt="A vast landscape suggesting humanity looking beyond the familiar"
+          width={1920}
+          height={1088}
+          className="hero-background absolute inset-0 h-full w-full object-cover"
         />
 
         <div className="cinematic-overlay absolute inset-0" />
 
         <SiteHeader chapter />
 
-        <div
-          className="relative z-10 mx-auto w-full max-w-screen-2xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24"
-          data-reveal="up"
-        >
-          <p className="section-label text-highlight">
+        <div className="relative z-10 mx-auto flex min-h-[760px] max-w-screen-2xl flex-col justify-end px-5 pb-10 pt-32 sm:px-8 lg:min-h-screen lg:px-12 lg:pb-12">
+          <p className="hero-enter hero-kicker section-label text-highlight">
             Chapter {discoveryContent.chapterNumber}
           </p>
 
-          <h1 className="mt-5 max-w-6xl font-display text-6xl leading-[0.9] sm:text-8xl lg:text-[9rem]">
+          <h1
+            id="discovery-title"
+            className="hero-enter hero-title mt-5 font-display text-6xl leading-[0.88] sm:text-8xl lg:text-[8.5rem]"
+          >
             {discoveryContent.title}
           </h1>
 
-          <p className="mt-8 max-w-2xl font-display text-2xl text-foreground/80 sm:text-3xl">
-            {discoveryContent.subtitle}
-          </p>
+          <div className="hero-enter hero-details mt-8 grid gap-7 border-t border-foreground/20 pt-7 lg:grid-cols-2">
+            <p className="max-w-2xl font-display text-2xl leading-snug text-foreground/90 sm:text-4xl">
+              {discoveryContent.subtitle}
+            </p>
 
-          <div className="mt-12 flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-foreground/60">
-            <ArrowDown className="h-4 w-4 animate-bounce" />
-            Scroll to explore
-          </div>
-        </div>
-      </section>
-
-      {/* OPENING */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
-          <div data-reveal="left">
-            <p className="section-label text-highlight">Beyond the Known</p>
-            <div className="mt-6 h-px w-24 bg-highlight/60" />
-          </div>
-
-          <div data-reveal="right">
-            <h2 className="max-w-5xl font-display text-4xl leading-tight sm:text-6xl">
-              {sections[0].title}
-            </h2>
-
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[0].body}
+            <p className="max-w-xl text-sm leading-7 text-foreground/75 lg:justify-self-end">
+              Humanity began developing new ways to navigate, observe, record,
+              question, and connect across a changing world.
             </p>
           </div>
+
+          <a
+            href="#horizon"
+            className="scroll-cue mt-9 inline-flex w-fit items-center gap-3 font-sans text-[0.65rem] uppercase tracking-[0.18em] text-foreground/70"
+          >
+            Scroll to begin
+            <ArrowDown className="size-4" />
+          </a>
         </div>
       </section>
 
-      {/* NAVIGATION */}
+      {/* =========================================================
+          BEYOND THE KNOWN — NEW IMAGE
+      ========================================================= */}
       <EditorialImageSection
+        id="horizon"
+        number="01"
+        eyebrow={sections[0].eyebrow}
+        title={sections[0].title}
+        body={sections[0].body}
+        image={horizonImage}
+        alt="Distant horizon representing humanity looking beyond the known world"
+        imageSide="left"
+      />
+
+      {/* =========================================================
+          NAVIGATION — NEW IMAGE
+      ========================================================= */}
+      <EditorialImageSection
+        id="navigation"
+        number="02"
         eyebrow={sections[1].eyebrow}
         title={sections[1].title}
         body={sections[1].body}
         points={sections[1].points}
-        image={discoveryKnowledge}
-        imageAlt="An atmospheric historical landscape representing navigation and exploration"
-        icon={<Compass className="h-6 w-6" />}
-        reverse
+        image={navigationImage}
+        alt="Historical navigation scene with ships, maps, and celestial navigation"
+        imageSide="right"
       />
 
-      {/* PRINTING */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div
-          className="grid gap-12 border-y border-border/60 py-16 lg:grid-cols-[1fr_1.5fr]"
-          data-reveal="up"
-        >
-          <div>
-            <p className="section-label text-highlight">{sections[2].eyebrow}</p>
-            <Lightbulb className="mt-8 h-8 w-8 text-highlight" />
-          </div>
-
-          <div>
-            <h2 className="font-display text-4xl leading-tight sm:text-6xl">
-              {sections[2].title}
-            </h2>
-
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[2].body}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SCIENCE */}
+      {/* =========================================================
+          PRINTING — NEW IMAGE
+      ========================================================= */}
       <EditorialImageSection
+        id="printing"
+        number="03"
+        eyebrow={sections[2].eyebrow}
+        title={sections[2].title}
+        body={sections[2].body}
+        image={printingImage}
+        alt="Historical printing press representing the spread of knowledge"
+        imageSide="left"
+      />
+
+      {/* =========================================================
+          SCIENTIFIC REVOLUTION — NEW IMAGE
+      ========================================================= */}
+      <EditorialImageSection
+        id="science"
+        number="04"
         eyebrow={sections[3].eyebrow}
         title={sections[3].title}
         body={sections[3].body}
-        image={discoveryScience}
-        imageAlt="A dark atmospheric image representing scientific observation"
-        icon={<Telescope className="h-6 w-6" />}
+        image={scienceImage}
+        alt="Scientific observation and experimentation representing the Scientific Revolution"
+        imageSide="right"
       />
 
-      {/* GLOBAL CONNECTION */}
-      <section className="relative overflow-hidden border-y border-border/50">
-        <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="max-w-5xl" data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[4].eyebrow}
-            </p>
+      {/* =========================================================
+          GLOBAL CONNECTION — NEW IMAGE
+      ========================================================= */}
+      <EditorialImageSection
+        id="exchange"
+        number="05"
+        eyebrow={sections[4].eyebrow}
+        title={sections[4].title}
+        body={sections[4].body}
+        image={globalImage}
+        alt="Long-distance maritime routes representing global connection and exchange"
+        imageSide="left"
+      />
 
-            <Globe2 className="mt-8 h-10 w-10 text-highlight" />
+      {/* =========================================================
+          NEW QUESTIONS — NEW IMAGE
+      ========================================================= */}
+      <EditorialImageSection
+        id="enlightenment"
+        number="06"
+        eyebrow={sections[5].eyebrow}
+        title={sections[5].title}
+        body={sections[5].body}
+        image={questionsImage}
+        alt="Historical thinkers representing new questions about knowledge and society"
+        imageSide="right"
+      />
 
-            <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
-              {sections[4].title}
-            </h2>
+      {/* =========================================================
+          TIMELINE
+      ========================================================= */}
+      <section
+        className="section-space border-y border-border bg-surface"
+        aria-labelledby="discovery-timeline-title"
+      >
+        <div className="mx-auto grid max-w-screen-2xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-24 lg:px-12">
+          <div
+            className="lg:sticky lg:top-28 lg:self-start"
+            data-reveal="left"
+          >
+            <p className="section-label">Chapter timeline</p>
 
-            <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[4].body}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ENLIGHTENMENT */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
-          <div data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[5].eyebrow}
-            </p>
-
-            <div className="mt-8 text-[10rem] font-display leading-none text-foreground/5">
-              ?
-            </div>
-          </div>
-
-          <div data-reveal="right">
-            <h2 className="font-display text-4xl leading-tight sm:text-6xl">
-              {sections[5].title}
-            </h2>
-
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[5].body}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* TIMELINE */}
-      <section className="border-y border-border/50 bg-card/20">
-        <div className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <div data-reveal="up">
-            <p className="section-label text-highlight">Chapter Timeline</p>
-
-            <h2 className="mt-6 max-w-4xl font-display text-5xl sm:text-7xl">
-              Curiosity became a system.
+            <h2
+              id="discovery-timeline-title"
+              className="mt-5 font-display text-5xl sm:text-7xl"
+            >
+              Curiosity became a method.
             </h2>
           </div>
 
-          <div className="mt-20 border-l border-border/70">
+          <ol className="timeline-list relative" data-reveal="line">
             {[
-              ["Navigation", "Maps, instruments, ships, and accumulated knowledge expanded travel."],
-              ["Printing", "Information could be reproduced and circulated more widely."],
-              ["Scientific Revolution", "Observation, measurement, mathematics, and experimentation gained influence."],
-              ["Global Connections", "Long-distance voyages connected distant regions through exchange and conflict."],
-              ["New Questions", "People increasingly questioned nature, society, government, and knowledge itself."],
-            ].map(([title, text], index) => (
-              <div
+              [
+                "01",
+                "Navigation",
+                "New tools helped people travel and map the world.",
+              ],
+              [
+                "02",
+                "Printing",
+                "Information could be reproduced and distributed more widely.",
+              ],
+              [
+                "03",
+                "Scientific inquiry",
+                "Observation and experimentation became increasingly important.",
+              ],
+              [
+                "04",
+                "Global connection",
+                "Long-distance contact transformed societies and environments.",
+              ],
+              [
+                "05",
+                "New ideas",
+                "Questions about knowledge and society expanded.",
+              ],
+            ].map(([number, title, text], index) => (
+              <li
                 key={title}
-                className="relative border-b border-border/40 py-10 pl-8 last:border-b-0 sm:pl-12"
                 data-reveal="right"
+                style={
+                  {
+                    "--reveal-delay": `${index * 60}ms`,
+                  } as CSSProperties
+                }
+                className="timeline-item group relative border-b border-border py-8 pl-8 sm:py-10 sm:pl-10"
               >
-                <span className="absolute -left-[5px] top-12 h-2 w-2 rounded-full bg-highlight" />
+                <span className="timeline-point absolute -left-[4px] top-10 size-[9px] rounded-full border border-highlight bg-surface" />
 
-                <p className="section-label text-muted-foreground">
-                  0{index + 1}
-                </p>
+                <p className="section-label text-highlight">{number}</p>
 
-                <h3 className="mt-3 font-display text-3xl sm:text-4xl">
-                  {title}
-                </h3>
+                <h3 className="mt-2 font-display text-3xl">{title}</h3>
 
-                <p className="mt-4 max-w-2xl text-foreground/60">
+                <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
                   {text}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* REFLECTION */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-32 text-center sm:px-8 lg:px-12 lg:py-48">
-        <div data-reveal="cinematic">
-          <p className="section-label text-highlight">
+      {/* =========================================================
+          REFLECTION
+      ========================================================= */}
+      <section
+        className="section-space"
+        aria-labelledby="discovery-reflection-title"
+      >
+        <div className="mx-auto max-w-6xl px-5 text-center sm:px-8 lg:px-12">
+          <p className="section-label" data-reveal="up">
             {discoveryContent.reflection.eyebrow}
           </p>
 
-          <h2 className="mx-auto mt-8 max-w-5xl font-display text-5xl leading-tight sm:text-7xl lg:text-8xl">
+          <h2
+            id="discovery-reflection-title"
+            data-reveal="up"
+            className="mt-5 font-display text-5xl sm:text-7xl"
+          >
             {discoveryContent.reflection.question}
           </h2>
 
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-foreground/55">
-            Exploration did more than expand the map. It changed how humanity
-            gathered knowledge, connected societies, and understood its place
-            in the world.
+          <p
+            data-reveal="up"
+            className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground"
+          >
+            Humanity did not simply discover a larger world. It developed new
+            ways to investigate the world it already inhabited.
           </p>
         </div>
       </section>
 
-      {/* NEXT CHAPTER */}
-      <section className="border-t border-border/50">
-        <div className="mx-auto max-w-screen-2xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-          <div
-            className="flex flex-col justify-between gap-10 sm:flex-row sm:items-end"
-            data-reveal="up"
+      {/* =========================================================
+          CHAPTER TRANSITION — EXISTING IMAGE PRESERVED
+      ========================================================= */}
+      <section
+        className="relative min-h-[680px] overflow-hidden"
+        aria-labelledby="transition-title"
+      >
+        <img
+          data-parallax="closing"
+          src={heroImage}
+          alt="A distant horizon representing the next stage of human transformation"
+          width={1920}
+          height={1088}
+          loading="lazy"
+          className="closing-background absolute inset-0 h-full w-full object-cover"
+        />
+
+        <div className="closing-overlay absolute inset-0" />
+
+        <div
+          className="relative z-10 mx-auto flex min-h-[680px] max-w-screen-2xl flex-col justify-end px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
+          data-reveal="cinematic"
+        >
+          <p className="section-label text-highlight">
+            End of Chapter 03
+          </p>
+
+          <h2
+            id="transition-title"
+            className="mt-5 max-w-6xl font-display text-5xl leading-tight sm:text-7xl lg:text-8xl"
           >
-            <div>
-              <p className="section-label text-highlight">
-                Chapter {discoveryContent.nextChapter.number}
-              </p>
+            WE LEARNED TO
+            <br />
+            <span className="text-foreground/60">
+              LOOK BEYOND THE HORIZON.
+            </span>
+          </h2>
 
-              <h2 className="mt-5 max-w-3xl font-display text-5xl sm:text-7xl">
-                {discoveryContent.nextChapter.title}
-              </h2>
-            </div>
-
-            <Button
-              variant="museumOutline"
-              size="xl"
-              className="cinematic-button w-fit"
-              asChild
-            >
-              <Link to="/journey/industrial">
-                {discoveryContent.nextChapter.label}
-                <ArrowRight />
-              </Link>
-            </Button>
-          </div>
+          <Button
+            variant="museum"
+            size="xl"
+            className="cinematic-button mt-10 w-fit"
+            asChild
+          >
+            <Link to="/journey/industrial">
+              Enter the industrial age
+              <ArrowRight />
+            </Link>
+          </Button>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-border/40 px-5 py-10 sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-screen-2xl flex-col justify-between gap-4 text-xs uppercase tracking-[0.18em] text-muted-foreground sm:flex-row">
-          <span>The Human Quest</span>
-          <span>Chapter 03 · The Age of Discovery</span>
+      {/* =========================================================
+          FOOTER
+      ========================================================= */}
+      <footer className="border-t border-border bg-surface px-5 py-14 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-screen-2xl">
+          <p className="font-display text-3xl">
+            Chapter 03 · The Age of Discovery
+          </p>
+
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
+            This chapter presents a broad educational narrative. Individual
+            historical claims should be reviewed and sourced before publication
+            as a reference resource.
+          </p>
         </div>
       </footer>
     </main>
   );
 }
 
+/* =============================================================
+   REUSABLE EDITORIAL IMAGE SECTION
+============================================================= */
+
 type EditorialImageSectionProps = {
+  id: string;
+  number: string;
   eyebrow: string;
   title: string;
   body: string;
   points?: readonly string[];
   image: string;
-  imageAlt: string;
-  icon?: ReactNode;
-  reverse?: boolean;
+  alt: string;
+  imageSide: "left" | "right";
 };
 
 function EditorialImageSection({
+  id,
+  number,
   eyebrow,
   title,
   body,
   points,
   image,
-  imageAlt,
-  icon,
-  reverse = false,
+  alt,
+  imageSide,
 }: EditorialImageSectionProps) {
-  const imageStyle = {
-    "--image-position": reverse ? "right center" : "center center",
-  } as CSSProperties;
+  const reverse = imageSide === "right";
 
   return (
-    <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
+    <section
+      id={id}
+      className="section-space border-t border-border bg-background"
+      aria-labelledby={`${id}-title`}
+    >
       <div
-        className={`grid items-center gap-14 lg:grid-cols-2 lg:gap-24 ${
+        className={`mx-auto grid max-w-screen-2xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-24 lg:px-12 ${
           reverse ? "lg:[&>*:first-child]:order-2" : ""
         }`}
       >
-        <div className="relative overflow-hidden" data-reveal={reverse ? "right" : "left"}>
+        {/* IMAGE */}
+        <div
+          className="relative overflow-hidden"
+          data-reveal={reverse ? "right" : "left"}
+        >
           <img
             src={image}
-            alt={imageAlt}
-            width={1400}
-            height={1000}
+            alt={alt}
+            width={1600}
+            height={1072}
+            loading="lazy"
             className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
-            style={{
-              objectPosition: "var(--image-position)",
-              ...imageStyle,
-            }}
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/45 to-transparent" />
         </div>
 
+        {/* TEXT */}
         <div data-reveal={reverse ? "left" : "right"}>
-          <div className="flex items-center gap-3 text-highlight">
-            {icon}
-            <p className="section-label">{eyebrow}</p>
-          </div>
+          <p className="section-label text-highlight">
+            {number} / {eyebrow}
+          </p>
 
-          <h2 className="mt-6 font-display text-4xl leading-tight sm:text-6xl">
+          <h2
+            id={`${id}-title`}
+            className="mt-5 font-display text-5xl leading-[0.95] sm:text-7xl"
+          >
             {title}
           </h2>
 
-          <p className="mt-8 max-w-xl text-lg leading-8 text-foreground/65 sm:text-xl">
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
             {body}
           </p>
 
           {points && points.length > 0 && (
-            <ul className="mt-10 space-y-4 border-l border-border/70 pl-6">
-              {points.map((point) => (
-                <li
-                  key={point}
-                  className="text-sm uppercase tracking-[0.12em] text-foreground/60"
-                >
-                  {point}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-10 border-l border-border pl-6">
+              <p className="section-label text-highlight">
+                Key developments
+              </p>
+
+              <ul className="mt-5 space-y-3">
+                {points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex gap-3 text-sm leading-6 text-foreground/75"
+                  >
+                    <span className="mt-[0.65rem] size-1 shrink-0 rounded-full bg-highlight" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       </div>

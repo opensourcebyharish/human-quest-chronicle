@@ -9,7 +9,13 @@ import {
 } from "lucide-react";
 
 import futureHero from "@/assets/chapter-future.jpg";
-import futureEarth from "@/assets/chapter-beginning.jpg";
+
+import intelligenceImage from "@/assets/future-intelligence.jpg";
+import biologyImage from "@/assets/future-biology.jpg";
+import energyImage from "@/assets/future-energy.jpg";
+import spaceImage from "@/assets/future-space.jpg";
+import planetImage from "@/assets/future-planet.jpg";
+import choicesImage from "@/assets/future-choices.jpg";
 
 import { SiteHeader } from "@/components/site-header";
 import { futureContent } from "@/content/future";
@@ -84,31 +90,44 @@ export function ChapterFuturePage() {
         title={sections[0].title}
         body={sections[0].body}
         points={sections[0].points}
-        image={futureHero}
-        imageAlt="Atmospheric image representing artificial intelligence and future technology"
+        image={intelligenceImage}
+        imageAlt="Artificial intelligence and human-machine collaboration"
         icon={<BrainCircuit className="h-6 w-6" />}
       />
 
-      {/* BIOTECHNOLOGY */}
+      {/* BIOLOGY */}
       <section className="border-y border-border/50 bg-card/20">
         <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
+          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
             <div data-reveal="left">
               <p className="section-label text-highlight">
                 {sections[1].eyebrow}
               </p>
 
               <Sparkles className="mt-8 h-10 w-10 text-highlight" />
-            </div>
 
-            <div data-reveal="right">
-              <h2 className="font-display text-4xl leading-tight sm:text-6xl">
+              <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
                 {sections[1].title}
               </h2>
 
-              <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
+              <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
                 {sections[1].body}
               </p>
+            </div>
+
+            <div
+              className="relative overflow-hidden"
+              data-reveal="right"
+            >
+              <img
+                src={biologyImage}
+                alt="Biotechnology laboratory and genetic engineering"
+                width={1600}
+                height={1000}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
             </div>
           </div>
         </div>
@@ -119,8 +138,8 @@ export function ChapterFuturePage() {
         eyebrow={sections[2].eyebrow}
         title={sections[2].title}
         body={sections[2].body}
-        image={futureEarth}
-        imageAlt="Landscape representing Earth's energy and environmental systems"
+        image={energyImage}
+        imageAlt="Future renewable energy technology"
         icon={<Sparkles className="h-6 w-6" />}
         reverse
       />
@@ -128,25 +147,42 @@ export function ChapterFuturePage() {
       {/* SPACE */}
       <section className="relative overflow-hidden border-y border-border/50">
         <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="max-w-5xl" data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[3].eyebrow}
-            </p>
+          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
+            <div data-reveal="left">
+              <p className="section-label text-highlight">
+                {sections[3].eyebrow}
+              </p>
 
-            <Orbit className="mt-8 h-10 w-10 text-highlight" />
+              <Orbit className="mt-8 h-10 w-10 text-highlight" />
 
-            <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
-              {sections[3].title}
-            </h2>
+              <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
+                {sections[3].title}
+              </h2>
 
-            <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[3].body}
-            </p>
+              <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
+                {sections[3].body}
+              </p>
+            </div>
+
+            <div
+              className="relative overflow-hidden"
+              data-reveal="right"
+            >
+              <img
+                src={spaceImage}
+                alt="Future human space exploration"
+                width={1600}
+                height={1000}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* EARTH */}
+      {/* PLANET */}
       <section className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
           <div data-reveal="left">
@@ -167,10 +203,10 @@ export function ChapterFuturePage() {
 
             <div className="mt-12 overflow-hidden border border-border/60">
               <img
-                src={futureEarth}
-                alt="Earth-inspired landscape representing the future of our planet"
-                width={1400}
-                height={900}
+                src={planetImage}
+                alt="Earth and climate technology representing the future of the planet"
+                width={1600}
+                height={1000}
                 className="aspect-[16/9] w-full object-cover transition-transform duration-1000 hover:scale-105"
               />
             </div>
@@ -181,23 +217,36 @@ export function ChapterFuturePage() {
       {/* CHOICES */}
       <section className="border-y border-border/50 bg-card/20">
         <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
             <div data-reveal="left">
               <p className="section-label text-highlight">
                 {sections[5].eyebrow}
               </p>
 
               <Globe2 className="mt-8 h-10 w-10 text-highlight" />
-            </div>
 
-            <div data-reveal="right">
-              <h2 className="font-display text-5xl leading-tight sm:text-7xl">
+              <h2 className="mt-8 font-display text-5xl leading-tight sm:text-7xl">
                 {sections[5].title}
               </h2>
 
               <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
                 {sections[5].body}
               </p>
+            </div>
+
+            <div
+              className="relative overflow-hidden"
+              data-reveal="right"
+            >
+              <img
+                src={choicesImage}
+                alt="Humanity considering different paths for the future"
+                width={1600}
+                height={1000}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
             </div>
           </div>
         </div>
@@ -259,7 +308,10 @@ export function ChapterFuturePage() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-highlight/5 to-transparent" />
 
         <div className="relative mx-auto max-w-screen-2xl px-5 py-32 sm:px-8 lg:px-12 lg:py-48">
-          <div className="mx-auto max-w-5xl text-center" data-reveal="cinematic">
+          <div
+            className="mx-auto max-w-5xl text-center"
+            data-reveal="cinematic"
+          >
             <p className="section-label text-highlight">
               {futureContent.ending.eyebrow}
             </p>

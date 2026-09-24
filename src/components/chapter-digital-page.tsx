@@ -12,8 +12,14 @@ import {
 import { Link } from "@tanstack/react-router";
 
 import digitalHero from "@/assets/chapter-future.jpg";
-import digitalNetwork from "@/assets/chapter-civilization.jpg";
-import digitalAi from "@/assets/chapter-beginning.jpg";
+
+import computationImage from "@/assets/digital-computation.jpg";
+import informationImage from "@/assets/digital-information.jpg";
+import internetImage from "@/assets/digital-internet.jpg";
+import webImage from "@/assets/digital-web.jpg";
+import mobileImage from "@/assets/digital-mobile.jpg";
+import aiImage from "@/assets/digital-ai.jpg";
+import connectedWorldImage from "@/assets/digital-connected-world.jpg";
 
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
@@ -71,8 +77,8 @@ export function ChapterDigitalPage() {
         title={sections[0].title}
         body={sections[0].body}
         points={sections[0].points}
-        image={digitalNetwork}
-        imageAlt="Atmospheric image representing computation and machines"
+        image={computationImage}
+        imageAlt="Computer technology representing the development of computation"
         icon={<Cpu className="h-6 w-6" />}
       />
 
@@ -99,7 +105,17 @@ export function ChapterDigitalPage() {
                 {sections[1].body}
               </p>
 
-              <div className="mt-12 grid gap-px overflow-hidden border border-border/60 bg-border/60 sm:grid-cols-3">
+              <div className="mt-12 overflow-hidden border border-border/60">
+                <img
+                  src={informationImage}
+                  alt="Digital information represented through computers and data"
+                  width={1600}
+                  height={1000}
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-1000 hover:scale-105"
+                />
+              </div>
+
+              <div className="mt-8 grid gap-px overflow-hidden border border-border/60 bg-border/60 sm:grid-cols-3">
                 {["TEXT", "IMAGE", "SOUND"].map((item, index) => (
                   <div
                     key={item}
@@ -123,8 +139,8 @@ export function ChapterDigitalPage() {
         eyebrow={sections[2].eyebrow}
         title={sections[2].title}
         body={sections[2].body}
-        image={digitalAi}
-        imageAlt="Abstract image representing interconnected computer networks"
+        image={internetImage}
+        imageAlt="Global computer network representing the internet"
         icon={<Network className="h-6 w-6" />}
         reverse
       />
@@ -148,7 +164,17 @@ export function ChapterDigitalPage() {
               {sections[3].body}
             </p>
 
-            <div className="mt-12 border border-border/60 p-8 sm:p-12">
+            <div className="mt-12 overflow-hidden border border-border/60">
+              <img
+                src={webImage}
+                alt="World Wide Web concept showing interconnected digital information"
+                width={1600}
+                height={1000}
+                className="aspect-[16/9] w-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+            </div>
+
+            <div className="mt-8 border border-border/60 p-8 sm:p-12">
               <div className="flex items-center gap-4">
                 <div className="h-3 w-3 rounded-full bg-highlight" />
                 <div className="h-px flex-1 bg-border" />
@@ -167,20 +193,37 @@ export function ChapterDigitalPage() {
       {/* MOBILE COMPUTING */}
       <section className="border-y border-border/50 bg-card/20">
         <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="max-w-5xl" data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[4].eyebrow}
-            </p>
+          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
+            <div data-reveal="left">
+              <p className="section-label text-highlight">
+                {sections[4].eyebrow}
+              </p>
 
-            <Smartphone className="mt-8 h-10 w-10 text-highlight" />
+              <Smartphone className="mt-8 h-10 w-10 text-highlight" />
 
-            <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
-              {sections[4].title}
-            </h2>
+              <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
+                {sections[4].title}
+              </h2>
 
-            <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[4].body}
-            </p>
+              <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
+                {sections[4].body}
+              </p>
+            </div>
+
+            <div
+              className="relative overflow-hidden"
+              data-reveal="right"
+            >
+              <img
+                src={mobileImage}
+                alt="Mobile computing technology in everyday life"
+                width={1600}
+                height={1000}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+            </div>
           </div>
         </div>
       </section>
@@ -190,8 +233,8 @@ export function ChapterDigitalPage() {
         eyebrow={sections[5].eyebrow}
         title={sections[5].title}
         body={sections[5].body}
-        image={digitalHero}
-        imageAlt="Abstract technological image representing artificial intelligence"
+        image={aiImage}
+        imageAlt="Artificial intelligence and machine learning technology"
         icon={<BrainCircuit className="h-6 w-6" />}
       />
 
@@ -205,6 +248,16 @@ export function ChapterDigitalPage() {
               </p>
 
               <Monitor className="mt-8 h-10 w-10 text-highlight" />
+
+              <div className="mt-10 overflow-hidden border border-border/60">
+                <img
+                  src={connectedWorldImage}
+                  alt="Connected digital world representing global communication"
+                  width={1600}
+                  height={1000}
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
+                />
+              </div>
             </div>
 
             <div data-reveal="right">

@@ -11,8 +11,17 @@ import {
 import { Link } from "@tanstack/react-router";
 
 import civilizationHero from "@/assets/chapter-civilization.jpg";
+
+// Chapter 02 images
+import agricultureImage from "@/assets/civilization-agriculture.jpg";
 import civilizationKnowledge from "@/assets/beginning-culture.jpg";
-import civilizationSettlement from "@/assets/beginning-cooperation.jpg";
+
+// New Chapter 02 images
+import settlementsImage from "@/assets/civilization-settlement.jpg";
+import citiesImage from "@/assets/civilization-cities.jpg";
+import mathematicsImage from "@/assets/civilization-mathematics.jpg";
+import knowledgeImage from "@/assets/civilization-knowledge.webp";
+import tradeImage from "@/assets/civilization-trade.webp";
 
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
@@ -26,7 +35,9 @@ export function ChapterCivilizationPage() {
 
   return (
     <main className="bg-background text-foreground">
-      {/* HERO */}
+      {/* =========================================================
+          HERO
+      ========================================================= */}
       <section className="relative flex min-h-screen items-end overflow-hidden">
         <img
           src={civilizationHero}
@@ -64,89 +75,47 @@ export function ChapterCivilizationPage() {
         </div>
       </section>
 
-      {/* AGRICULTURE */}
+      {/* =========================================================
+          AGRICULTURE
+      ========================================================= */}
       <EditorialSection
         eyebrow={sections[0].eyebrow}
         title={sections[0].title}
         body={sections[0].body}
         points={sections[0].points}
-        image={civilizationSettlement}
-        imageAlt="Landscape representing early agriculture and settlement"
+        image={agricultureImage}
+        imageAlt="Ancient farming community cultivating crops beside an irrigation channel"
         icon={<Sprout className="h-6 w-6" />}
       />
 
-      {/* SETTLEMENTS */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
-          <div data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[1].eyebrow}
-            </p>
+      {/* =========================================================
+          SETTLEMENTS
+      ========================================================= */}
+      <EditorialSection
+        eyebrow={sections[1].eyebrow}
+        title={sections[1].title}
+        body={sections[1].body}
+        image={settlementsImage}
+        imageAlt="Early human settlement with homes and shared spaces"
+        icon={<Building2 className="h-6 w-6" />}
+        reverse
+      />
 
-            <Building2 className="mt-8 h-10 w-10 text-highlight" />
+      {/* =========================================================
+          CITIES
+      ========================================================= */}
+      <EditorialSection
+        eyebrow={sections[2].eyebrow}
+        title={sections[2].title}
+        body={sections[2].body}
+        image={citiesImage}
+        imageAlt="Ancient city representing increasingly complex human societies"
+        icon={<Building2 className="h-6 w-6" />}
+      />
 
-            <div className="mt-8 h-px w-24 bg-highlight/60" />
-          </div>
-
-          <div data-reveal="right">
-            <h2 className="font-display text-4xl leading-tight sm:text-6xl">
-              {sections[1].title}
-            </h2>
-
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[1].body}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* CITIES */}
-      <section className="border-y border-border/50 bg-card/20">
-        <div className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
-            <div data-reveal="left">
-              <div className="flex items-center gap-3 text-highlight">
-                <Building2 className="h-6 w-6" />
-                <p className="section-label">{sections[2].eyebrow}</p>
-              </div>
-
-              <h2 className="mt-6 font-display text-4xl leading-tight sm:text-6xl">
-                {sections[2].title}
-              </h2>
-
-              <p className="mt-8 max-w-xl text-lg leading-8 text-foreground/65 sm:text-xl">
-                {sections[2].body}
-              </p>
-            </div>
-
-            <div
-              className="grid grid-cols-2 gap-px overflow-hidden border border-border/60 bg-border/60"
-              data-reveal="right"
-            >
-              {[
-                "Homes",
-                "Workshops",
-                "Storage",
-                "Shared spaces",
-              ].map((item, index) => (
-                <div
-                  key={item}
-                  className="flex min-h-40 items-end bg-background p-6 transition-colors duration-500 hover:bg-card sm:min-h-52"
-                >
-                  <div>
-                    <span className="text-xs text-muted-foreground">
-                      0{index + 1}
-                    </span>
-                    <p className="mt-2 font-display text-2xl">{item}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WRITING */}
+      {/* =========================================================
+          WRITING
+      ========================================================= */}
       <EditorialSection
         eyebrow={sections[3].eyebrow}
         title={sections[3].title}
@@ -157,94 +126,46 @@ export function ChapterCivilizationPage() {
         reverse
       />
 
-      {/* MATHEMATICS */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div
-          className="grid gap-14 lg:grid-cols-[1fr_1.2fr]"
-          data-reveal="up"
-        >
-          <div>
-            <div className="flex items-center gap-3 text-highlight">
-              <Calculator className="h-6 w-6" />
-              <p className="section-label">{sections[4].eyebrow}</p>
-            </div>
+      {/* =========================================================
+          MATHEMATICS
+      ========================================================= */}
+      <EditorialSection
+        eyebrow={sections[4].eyebrow}
+        title={sections[4].title}
+        body={sections[4].body}
+        image={mathematicsImage}
+        imageAlt="Ancient mathematical symbols and measurement representing the development of mathematics"
+        icon={<Calculator className="h-6 w-6" />}
+      />
 
-            <h2 className="mt-6 font-display text-4xl leading-tight sm:text-6xl">
-              {sections[4].title}
-            </h2>
-          </div>
+      {/* =========================================================
+          KNOWLEDGE
+      ========================================================= */}
+      <EditorialSection
+        eyebrow={sections[5].eyebrow}
+        title={sections[5].title}
+        body={sections[5].body}
+        image={knowledgeImage}
+        imageAlt="Ancient scholars and records representing organized human knowledge"
+        icon={<Users className="h-6 w-6" />}
+        reverse
+      />
 
-          <div>
-            <p className="text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[4].body}
-            </p>
+      {/* =========================================================
+          TRADE & CONNECTION
+      ========================================================= */}
+      <EditorialSection
+        eyebrow={sections[6].eyebrow}
+        title={sections[6].title}
+        body={sections[6].body}
+        image={tradeImage}
+        imageAlt="Ancient trade network connecting distant communities"
+        icon={<ArrowRight className="h-6 w-6" />}
+      />
 
-            <div className="mt-12 grid grid-cols-3 gap-4">
-              {["COUNT", "MEASURE", "COMPARE"].map((word, index) => (
-                <div
-                  key={word}
-                  className="border border-border/60 p-5 sm:p-7"
-                >
-                  <span className="text-xs text-muted-foreground">
-                    0{index + 1}
-                  </span>
-                  <p className="mt-5 font-display text-xl sm:text-2xl">
-                    {word}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* KNOWLEDGE */}
-      <section className="relative overflow-hidden border-y border-border/50">
-        <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="max-w-5xl" data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[5].eyebrow}
-            </p>
-
-            <Users className="mt-8 h-10 w-10 text-highlight" />
-
-            <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
-              {sections[5].title}
-            </h2>
-
-            <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[5].body}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* TRADE */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
-          <div data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[6].eyebrow}
-            </p>
-
-            <div className="mt-8 text-[8rem] font-display leading-none text-foreground/5 sm:text-[12rem]">
-              ↔
-            </div>
-          </div>
-
-          <div data-reveal="right">
-            <h2 className="font-display text-4xl leading-tight sm:text-6xl">
-              {sections[6].title}
-            </h2>
-
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[6].body}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* TIMELINE */}
+      {/* =========================================================
+          TIMELINE
+      ========================================================= */}
       <section className="border-y border-border/50 bg-card/20">
         <div className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
           <div data-reveal="up">
@@ -312,7 +233,9 @@ export function ChapterCivilizationPage() {
         </div>
       </section>
 
-      {/* REFLECTION */}
+      {/* =========================================================
+          REFLECTION
+      ========================================================= */}
       <section className="mx-auto max-w-screen-2xl px-5 py-32 text-center sm:px-8 lg:px-12 lg:py-48">
         <div data-reveal="cinematic">
           <p className="section-label text-highlight">
@@ -331,7 +254,9 @@ export function ChapterCivilizationPage() {
         </div>
       </section>
 
-      {/* NEXT CHAPTER */}
+      {/* =========================================================
+          NEXT CHAPTER
+      ========================================================= */}
       <section className="border-t border-border/50">
         <div className="mx-auto max-w-screen-2xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
           <div
@@ -363,7 +288,9 @@ export function ChapterCivilizationPage() {
         </div>
       </section>
 
-      {/* FOOTER */}
+      {/* =========================================================
+          FOOTER
+      ========================================================= */}
       <footer className="border-t border-border/40 px-5 py-10 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-screen-2xl flex-col justify-between gap-4 text-xs uppercase tracking-[0.18em] text-muted-foreground sm:flex-row">
           <span>The Human Quest</span>
@@ -373,6 +300,10 @@ export function ChapterCivilizationPage() {
     </main>
   );
 }
+
+/* =============================================================
+   REUSABLE EDITORIAL SECTION
+============================================================= */
 
 type EditorialSectionProps = {
   eyebrow: string;
@@ -406,6 +337,7 @@ function EditorialSection({
           reverse ? "lg:[&>*:first-child]:order-2" : ""
         }`}
       >
+        {/* IMAGE */}
         <div
           className="relative overflow-hidden"
           data-reveal={reverse ? "right" : "left"}
@@ -415,6 +347,7 @@ function EditorialSection({
             alt={imageAlt}
             width={1400}
             height={1000}
+            loading="lazy"
             className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
             style={{
               objectPosition: "var(--image-position)",
@@ -425,6 +358,7 @@ function EditorialSection({
           <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
         </div>
 
+        {/* TEXT */}
         <div data-reveal={reverse ? "left" : "right"}>
           <div className="flex items-center gap-3 text-highlight">
             {icon}

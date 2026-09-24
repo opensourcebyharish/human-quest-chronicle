@@ -1,22 +1,22 @@
 import { type CSSProperties, type ReactNode } from "react";
-import {
-  ArrowDown,
-  ArrowRight,
-  Factory,
-  Lightbulb,
-  Settings,
-  Zap,
-} from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-
-import industrialHero from "@/assets/chapter-future.jpg";
-import industrialMachine from "@/assets/chapter-beginning.jpg";
-import industrialCity from "@/assets/chapter-civilization.jpg";
 
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
 import { industrialContent } from "@/content/industrial";
 import { useCinematicMotion } from "@/hooks/use-cinematic-motion";
+
+import heroImage from "@/assets/chapter-future.jpg";
+
+// New Chapter 04 images
+import machinesImage from "@/assets/industrial-machines.jpg";
+import steamImage from "@/assets/industrial-steam.jpg";
+import factoriesImage from "@/assets/industrial-factories.jpg";
+import electricityImage from "@/assets/industrial-electricity.jpg";
+import massProductionImage from "@/assets/industrial-mass-production.jpg";
+import urbanizationImage from "@/assets/industrial-urbanization.jpg";
+import environmentImage from "@/assets/industrial-environment.jpg";
 
 export function ChapterIndustrialPage() {
   useCinematicMotion();
@@ -24,308 +24,278 @@ export function ChapterIndustrialPage() {
   const sections = industrialContent.sections;
 
   return (
-    <main className="bg-background text-foreground">
-      {/* HERO */}
-      <section className="relative flex min-h-screen items-end overflow-hidden">
+    <main id="top" className="overflow-clip bg-background text-foreground">
+      {/* =========================================================
+          HERO — EXISTING IMAGE PRESERVED
+      ========================================================= */}
+      <section
+        className="relative min-h-[760px] overflow-hidden lg:min-h-screen"
+        aria-labelledby="industrial-title"
+      >
         <img
-          src={industrialHero}
-          alt="Industrial landscape representing the transformation brought by machines"
-          width={1600}
-          height={1000}
-          className="absolute inset-0 h-full w-full object-cover"
           data-parallax="hero"
+          src={heroImage}
+          alt="A vast landscape representing humanity's transformation"
+          width={1920}
+          height={1088}
+          className="hero-background absolute inset-0 h-full w-full object-cover"
         />
 
         <div className="cinematic-overlay absolute inset-0" />
 
         <SiteHeader chapter />
 
-        <div
-          className="relative z-10 mx-auto w-full max-w-screen-2xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24"
-          data-reveal="up"
-        >
-          <p className="section-label text-highlight">
+        <div className="relative z-10 mx-auto flex min-h-[760px] max-w-screen-2xl flex-col justify-end px-5 pb-10 pt-32 sm:px-8 lg:min-h-screen lg:px-12 lg:pb-12">
+          <p className="hero-enter hero-kicker section-label text-highlight">
             Chapter {industrialContent.chapterNumber}
           </p>
 
-          <h1 className="mt-5 max-w-6xl font-display text-6xl leading-[0.9] sm:text-8xl lg:text-[8.5rem]">
+          <h1
+            id="industrial-title"
+            className="hero-enter hero-title mt-5 font-display text-6xl leading-[0.88] sm:text-8xl lg:text-[8.5rem]"
+          >
             {industrialContent.title}
           </h1>
 
-          <p className="mt-8 max-w-2xl font-display text-2xl text-foreground/80 sm:text-3xl">
-            {industrialContent.subtitle}
-          </p>
+          <div className="hero-enter hero-details mt-8 grid gap-7 border-t border-foreground/20 pt-7 lg:grid-cols-2">
+            <p className="max-w-2xl font-display text-2xl leading-snug text-foreground/90 sm:text-4xl">
+              {industrialContent.subtitle}
+            </p>
 
-          <div className="mt-12 flex items-center gap-3 text-sm uppercase tracking-[0.25em] text-foreground/60">
-            <ArrowDown className="h-4 w-4 animate-bounce" />
-            Scroll to explore
+            <p className="max-w-xl text-sm leading-7 text-foreground/75 lg:justify-self-end">
+              Machines changed how humans produced, travelled, worked, and
+              transformed the world around them.
+            </p>
           </div>
+
+          <a
+            href="#machines"
+            className="scroll-cue mt-9 inline-flex w-fit items-center gap-3 font-sans text-[0.65rem] uppercase tracking-[0.18em] text-foreground/70"
+          >
+            Scroll to begin
+            <ArrowDown className="size-4" />
+          </a>
         </div>
       </section>
 
-      {/* MACHINES */}
-      <EditorialSection
+      {/* =========================================================
+          MACHINES
+      ========================================================= */}
+      <EditorialImageSection
+        id="machines"
+        number="01"
         eyebrow={sections[0].eyebrow}
         title={sections[0].title}
         body={sections[0].body}
         points={sections[0].points}
-        image={industrialMachine}
-        imageAlt="Atmospheric image representing machines and industrial production"
-        icon={<Settings className="h-6 w-6" />}
+        image={machinesImage}
+        alt="Industrial machinery representing the transformation of human work"
+        imageSide="left"
       />
 
-      {/* STEAM POWER */}
-      <section className="border-y border-border/50 bg-card/20">
-        <div className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
-            <div data-reveal="left">
-              <p className="section-label text-highlight">
-                {sections[1].eyebrow}
-              </p>
+      {/* =========================================================
+          STEAM POWER
+      ========================================================= */}
+      <EditorialImageSection
+        id="steam"
+        number="02"
+        eyebrow={sections[1].eyebrow}
+        title={sections[1].title}
+        body={sections[1].body}
+        image={steamImage}
+        alt="Steam engine representing the rise of mechanical power"
+        imageSide="right"
+      />
 
-              <div className="mt-8 font-display text-[8rem] leading-none text-foreground/5 sm:text-[12rem]">
-                ⚙
-              </div>
-            </div>
+      {/* =========================================================
+          FACTORIES
+      ========================================================= */}
+      <EditorialImageSection
+        id="factories"
+        number="03"
+        eyebrow={sections[2].eyebrow}
+        title={sections[2].title}
+        body={sections[2].body}
+        image={factoriesImage}
+        alt="Industrial factory representing organized mechanized production"
+        imageSide="left"
+      />
 
-            <div data-reveal="right">
-              <h2 className="font-display text-4xl leading-tight sm:text-6xl">
-                {sections[1].title}
-              </h2>
-
-              <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-                {sections[1].body}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FACTORIES */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-        <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
-          <div data-reveal="left">
-            <div className="flex items-center gap-3 text-highlight">
-              <Factory className="h-6 w-6" />
-              <p className="section-label">{sections[2].eyebrow}</p>
-            </div>
-
-            <h2 className="mt-6 font-display text-4xl leading-tight sm:text-6xl">
-              {sections[2].title}
-            </h2>
-
-            <p className="mt-8 max-w-xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[2].body}
-            </p>
-          </div>
-
-          <div
-            className="grid grid-cols-2 gap-px overflow-hidden border border-border/60 bg-border/60"
-            data-reveal="right"
-          >
-            {["Workers", "Machines", "Materials", "Process"].map(
-              (item, index) => (
-                <div
-                  key={item}
-                  className="flex min-h-40 items-end bg-background p-6 transition-colors duration-500 hover:bg-card sm:min-h-52"
-                >
-                  <div>
-                    <span className="text-xs text-muted-foreground">
-                      0{index + 1}
-                    </span>
-                    <p className="mt-2 font-display text-2xl">{item}</p>
-                  </div>
-                </div>
-              ),
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ELECTRICITY */}
-      <EditorialSection
+      {/* =========================================================
+          ELECTRICITY
+      ========================================================= */}
+      <EditorialImageSection
+        id="electricity"
+        number="04"
         eyebrow={sections[3].eyebrow}
         title={sections[3].title}
         body={sections[3].body}
-        image={industrialCity}
-        imageAlt="Urban landscape representing the spread of electrical power"
-        icon={<Zap className="h-6 w-6" />}
-        reverse
+        image={electricityImage}
+        alt="Electrical infrastructure representing the spread of electric power"
+        imageSide="right"
       />
 
-      {/* MASS PRODUCTION */}
-      <section className="border-y border-border/50">
-        <div className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr]" data-reveal="up">
-            <div>
-              <p className="section-label text-highlight">
-                {sections[4].eyebrow}
-              </p>
+      {/* =========================================================
+          MASS PRODUCTION
+      ========================================================= */}
+      <EditorialImageSection
+        id="mass-production"
+        number="05"
+        eyebrow={sections[4].eyebrow}
+        title={sections[4].title}
+        body={sections[4].body}
+        image={massProductionImage}
+        alt="Mass production line representing standardized industrial manufacturing"
+        imageSide="left"
+      />
 
-              <h2 className="mt-6 font-display text-4xl leading-tight sm:text-6xl">
-                {sections[4].title}
-              </h2>
-            </div>
+      {/* =========================================================
+          URBANIZATION
+      ========================================================= */}
+      <EditorialImageSection
+        id="cities"
+        number="06"
+        eyebrow={sections[5].eyebrow}
+        title={sections[5].title}
+        body={sections[5].body}
+        image={urbanizationImage}
+        alt="Growing industrial city representing urbanization"
+        imageSide="right"
+      />
 
-            <div>
-              <p className="text-lg leading-8 text-foreground/65 sm:text-xl">
-                {sections[4].body}
-              </p>
+      {/* =========================================================
+          A NEW COST
+      ========================================================= */}
+      <EditorialImageSection
+        id="environment"
+        number="07"
+        eyebrow={sections[6].eyebrow}
+        title={sections[6].title}
+        body={sections[6].body}
+        image={environmentImage}
+        alt="Industrial landscape showing the environmental consequences of industrialization"
+        imageSide="left"
+      />
 
-              <div className="mt-12 grid gap-3 sm:grid-cols-3">
-                {["STANDARDIZE", "SPECIALIZE", "SCALE"].map((word, index) => (
-                  <div
-                    key={word}
-                    className="border border-border/60 p-5 sm:p-7"
-                  >
-                    <span className="text-xs text-muted-foreground">
-                      0{index + 1}
-                    </span>
+      {/* =========================================================
+          TIMELINE
+      ========================================================= */}
+      <section
+        className="section-space border-y border-border bg-surface"
+        aria-labelledby="industrial-timeline-title"
+      >
+        <div className="mx-auto grid max-w-screen-2xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-24 lg:px-12">
+          <div
+            className="lg:sticky lg:top-28 lg:self-start"
+            data-reveal="left"
+          >
+            <p className="section-label">Chapter timeline</p>
 
-                    <p className="mt-5 font-display text-xl sm:text-2xl">
-                      {word}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* URBANIZATION */}
-      <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="max-w-5xl" data-reveal="left">
-            <p className="section-label text-highlight">
-              {sections[5].eyebrow}
-            </p>
-
-            <h2 className="mt-8 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
-              {sections[5].title}
-            </h2>
-
-            <p className="mt-10 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-              {sections[5].body}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ENVIRONMENT */}
-      <section className="border-y border-border/50 bg-card/20">
-        <div className="mx-auto max-w-screen-2xl px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
-          <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-            <div data-reveal="left">
-              <p className="section-label text-highlight">
-                {sections[6].eyebrow}
-              </p>
-
-              <Lightbulb className="mt-8 h-10 w-10 text-highlight" />
-            </div>
-
-            <div data-reveal="right">
-              <h2 className="font-display text-5xl leading-tight sm:text-7xl">
-                {sections[6].title}
-              </h2>
-
-              <p className="mt-8 max-w-3xl text-lg leading-8 text-foreground/65 sm:text-xl">
-                {sections[6].body}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TIMELINE */}
-      <section className="border-b border-border/50">
-        <div className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <div data-reveal="up">
-            <p className="section-label text-highlight">
-              Industrial Timeline
-            </p>
-
-            <h2 className="mt-6 max-w-4xl font-display text-5xl sm:text-7xl">
-              Machines changed the scale.
+            <h2
+              id="industrial-timeline-title"
+              className="mt-5 font-display text-5xl sm:text-7xl"
+            >
+              Human power became mechanical power.
             </h2>
           </div>
 
-          <div className="mt-20 border-l border-border/70">
+          <ol className="timeline-list relative" data-reveal="line">
             {[
               [
+                "01",
                 "Machines",
-                "Mechanical processes began changing the scale and speed of production.",
+                "Mechanization changed the speed and scale of production.",
               ],
               [
-                "Steam Power",
-                "Steam engines provided a powerful source of mechanical energy.",
+                "02",
+                "Steam power",
+                "Steam engines provided a powerful new source of mechanical energy.",
               ],
               [
+                "03",
                 "Factories",
-                "Workers, machines, materials, and processes became increasingly concentrated.",
+                "Workers, machines, and production processes were brought together.",
               ],
               [
+                "04",
                 "Electricity",
-                "Electrical systems transformed industry, communication, lighting, and transport.",
+                "Electrical systems transformed industry, communication, and everyday life.",
               ],
               [
-                "Mass Production",
-                "Standardization and specialized production enabled goods to be manufactured at larger scales.",
+                "05",
+                "Mass production",
+                "Standardization made large-scale manufacturing increasingly possible.",
               ],
               [
+                "06",
                 "Urbanization",
-                "Industrial employment contributed to major changes in cities and patterns of migration.",
+                "Industrial growth contributed to rapid changes in cities and work.",
               ],
               [
-                "Environmental Change",
-                "Industrial growth increased resource use and introduced new environmental consequences.",
+                "07",
+                "Environmental cost",
+                "Industrial expansion increased resource use and environmental impact.",
               ],
-            ].map(([title, text], index) => (
-              <div
+            ].map(([number, title, text], index) => (
+              <li
                 key={title}
-                className="relative border-b border-border/40 py-10 pl-8 last:border-b-0 sm:pl-12"
                 data-reveal="right"
+                style={
+                  {
+                    "--reveal-delay": `${index * 60}ms`,
+                  } as CSSProperties
+                }
+                className="timeline-item group relative border-b border-border py-8 pl-8 sm:py-10 sm:pl-10"
               >
-                <span className="absolute -left-[5px] top-12 h-2 w-2 rounded-full bg-highlight" />
+                <span className="timeline-point absolute -left-[4px] top-10 size-[9px] rounded-full border border-highlight bg-surface" />
 
-                <p className="section-label text-muted-foreground">
-                  0{index + 1}
-                </p>
+                <p className="section-label text-highlight">{number}</p>
 
-                <h3 className="mt-3 font-display text-3xl sm:text-4xl">
-                  {title}
-                </h3>
+                <h3 className="mt-2 font-display text-3xl">{title}</h3>
 
-                <p className="mt-4 max-w-2xl text-foreground/60">
+                <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
                   {text}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* REFLECTION */}
-      <section className="mx-auto max-w-screen-2xl px-5 py-32 text-center sm:px-8 lg:px-12 lg:py-48">
-        <div data-reveal="cinematic">
-          <p className="section-label text-highlight">
+      {/* =========================================================
+          REFLECTION
+      ========================================================= */}
+      <section
+        className="section-space"
+        aria-labelledby="industrial-reflection-title"
+      >
+        <div className="mx-auto max-w-6xl px-5 text-center sm:px-8 lg:px-12">
+          <p className="section-label" data-reveal="up">
             {industrialContent.reflection.eyebrow}
           </p>
 
-          <h2 className="mx-auto mt-8 max-w-5xl font-display text-5xl leading-tight sm:text-7xl lg:text-8xl">
+          <h2
+            id="industrial-reflection-title"
+            data-reveal="up"
+            className="mt-5 font-display text-5xl sm:text-7xl"
+          >
             {industrialContent.reflection.question}
           </h2>
 
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-foreground/55">
-            Industrialization expanded what human societies could produce,
-            transport, and communicate — while creating new social and
-            environmental challenges.
+          <p
+            data-reveal="up"
+            className="mx-auto mt-6 max-w-xl leading-7 text-muted-foreground"
+          >
+            Machines multiplied what humans could do — but they also changed
+            societies, economies, cities, and the planet.
           </p>
         </div>
       </section>
 
-      {/* NEXT CHAPTER */}
-      <section className="border-t border-border/50">
+      {/* =========================================================
+          NEXT CHAPTER
+      ========================================================= */}
+      <section className="border-t border-border">
         <div className="mx-auto max-w-screen-2xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
           <div
             className="flex flex-col justify-between gap-10 sm:flex-row sm:items-end"
@@ -356,93 +326,118 @@ export function ChapterIndustrialPage() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-border/40 px-5 py-10 sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-screen-2xl flex-col justify-between gap-4 text-xs uppercase tracking-[0.18em] text-muted-foreground sm:flex-row">
-          <span>The Human Quest</span>
-          <span>Chapter 04 · The Industrial Revolution</span>
+      {/* =========================================================
+          FOOTER
+      ========================================================= */}
+      <footer className="border-t border-border bg-surface px-5 py-14 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-screen-2xl">
+          <p className="font-display text-3xl">
+            Chapter 04 · The Industrial Revolution
+          </p>
+
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
+            The Industrial Revolution transformed production, energy use,
+            transportation, cities, and the relationship between technology
+            and the environment.
+          </p>
         </div>
       </footer>
     </main>
   );
 }
 
-type EditorialSectionProps = {
+/* =============================================================
+   REUSABLE EDITORIAL IMAGE SECTION
+============================================================= */
+
+type EditorialImageSectionProps = {
+  id: string;
+  number: string;
   eyebrow: string;
   title: string;
   body: string;
   points?: readonly string[];
   image: string;
-  imageAlt: string;
-  icon?: ReactNode;
-  reverse?: boolean;
+  alt: string;
+  imageSide: "left" | "right";
 };
 
-function EditorialSection({
+function EditorialImageSection({
+  id,
+  number,
   eyebrow,
   title,
   body,
   points,
   image,
-  imageAlt,
-  icon,
-  reverse = false,
-}: EditorialSectionProps) {
-  const imageStyle = {
-    "--image-position": reverse ? "right center" : "center center",
-  } as CSSProperties;
+  alt,
+  imageSide,
+}: EditorialImageSectionProps) {
+  const reverse = imageSide === "right";
 
   return (
-    <section className="mx-auto max-w-screen-2xl px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
+    <section
+      id={id}
+      className="section-space border-t border-border bg-background"
+      aria-labelledby={`${id}-title`}
+    >
       <div
-        className={`grid items-center gap-14 lg:grid-cols-2 lg:gap-24 ${
+        className={`mx-auto grid max-w-screen-2xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-24 lg:px-12 ${
           reverse ? "lg:[&>*:first-child]:order-2" : ""
         }`}
       >
+        {/* IMAGE */}
         <div
           className="relative overflow-hidden"
           data-reveal={reverse ? "right" : "left"}
         >
           <img
             src={image}
-            alt={imageAlt}
-            width={1400}
-            height={1000}
+            alt={alt}
+            width={1600}
+            height={1072}
+            loading="lazy"
             className="aspect-[4/3] w-full object-cover transition-transform duration-1000 hover:scale-105"
-            style={{
-              objectPosition: "var(--image-position)",
-              ...imageStyle,
-            }}
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/45 to-transparent" />
         </div>
 
+        {/* TEXT */}
         <div data-reveal={reverse ? "left" : "right"}>
-          <div className="flex items-center gap-3 text-highlight">
-            {icon}
-            <p className="section-label">{eyebrow}</p>
-          </div>
+          <p className="section-label text-highlight">
+            {number} / {eyebrow}
+          </p>
 
-          <h2 className="mt-6 font-display text-4xl leading-tight sm:text-6xl">
+          <h2
+            id={`${id}-title`}
+            className="mt-5 font-display text-5xl leading-[0.95] sm:text-7xl"
+          >
             {title}
           </h2>
 
-          <p className="mt-8 max-w-xl text-lg leading-8 text-foreground/65 sm:text-xl">
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
             {body}
           </p>
 
           {points && points.length > 0 && (
-            <ul className="mt-10 space-y-4 border-l border-border/70 pl-6">
-              {points.map((point) => (
-                <li
-                  key={point}
-                  className="text-sm uppercase tracking-[0.12em] text-foreground/60"
-                >
-                  {point}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-10 border-l border-border pl-6">
+              <p className="section-label text-highlight">
+                Key developments
+              </p>
+
+              <ul className="mt-5 space-y-3">
+                {points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex gap-3 text-sm leading-6 text-foreground/75"
+                  >
+                    <span className="mt-[0.65rem] size-1 shrink-0 rounded-full bg-highlight" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       </div>
