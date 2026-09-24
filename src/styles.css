@@ -283,6 +283,55 @@
   background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 15%, transparent), color-mix(in oklab, var(--background) 96%, transparent));
 }
 
+@utility fire-overlay {
+  background: linear-gradient(to right, color-mix(in oklab, var(--background) 82%, transparent), color-mix(in oklab, var(--background) 18%, transparent) 75%), linear-gradient(to top, var(--background), transparent 65%);
+}
+
+@utility chapter-era {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--highlight);
+}
+
+@utility chapter-feature-image {
+  box-shadow: 0 24px 80px color-mix(in oklab, var(--background) 58%, transparent);
+}
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(0.3rem); }
+}
+
+@utility scroll-cue {
+  & svg { animation: scroll-cue 2s ease-in-out infinite; }
+  &:hover { color: var(--foreground); }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
+}
+
+@utility migration-map {
+  padding: clamp(1rem, 4vw, 3rem);
+  border-block: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 60%, transparent);
+  & svg { width: 100%; height: auto; overflow: visible; }
+  & .map-land { fill: color-mix(in oklab, var(--muted) 85%, transparent); stroke: var(--border); stroke-width: 1.5; }
+  & .map-route { fill: none; stroke: var(--highlight); stroke-width: 2; stroke-dasharray: 8 12; stroke-linecap: round; opacity: 0.8; animation: map-route 16s linear infinite; }
+  & .route-two { animation-delay: -5s; }
+  & .map-origin { fill: var(--highlight); }
+  & .map-point { fill: var(--background); stroke: var(--highlight); stroke-width: 2; }
+}
+
+@keyframes map-route { to { stroke-dashoffset: -240; } }
+
+@utility reflection-word {
+  color: var(--muted-foreground);
+  transition: color 250ms ease, transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover, &[aria-pressed="true"] { color: var(--highlight); transform: translateY(-2px); background: transparent; }
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
+}
+
 @utility section-space {
   padding-top: clamp(6rem, 11vw, 10rem);
   padding-bottom: clamp(6rem, 11vw, 10rem);
@@ -357,6 +406,7 @@
   .hero-background, .closing-background { transform: none !important; animation: none !important; }
   .timeline-list::before { transform: scaleY(1) !important; }
   .timeline-point { opacity: 1 !important; transform: none !important; }
+  .scroll-cue svg, .map-route { animation: none !important; }
 }
 
 @media (max-width: 767px) {

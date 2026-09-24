@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import heroImage from "@/assets/human-quest-hero.jpg";
 import futureImage from "@/assets/chapter-future.jpg";
 import { Button } from "@/components/ui/button";
@@ -88,9 +89,9 @@ export function HomePage() {
                 <div className="chapter-image relative hidden aspect-[5/3] overflow-hidden lg:block">
                   <img src={chapter.image} alt={chapter.alt} width={1200} height={912} loading="lazy" className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
                 </div>
-                <a href="#timeline" className="explore-link" aria-label={`Explore ${chapter.title}`}>
+                {chapter.number === "01" ? <Link to="/journey/beginning" className="explore-link" aria-label={`Explore ${chapter.title}`}>
                   <span className="hidden lg:inline">Explore</span><ArrowRight />
-                </a>
+                </Link> : <a href="#timeline" className="explore-link" aria-label={`Explore ${chapter.title}`}><span className="hidden lg:inline">Explore</span><ArrowRight /></a>}
               </article>
             ))}
           </div>
