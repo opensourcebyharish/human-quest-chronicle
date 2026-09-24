@@ -9,7 +9,7 @@ const links = [
   { href: "#sources", label: "Sources" },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ chapter = false }: { chapter?: boolean }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -19,7 +19,7 @@ export function SiteHeader() {
         aria-label="Primary navigation"
       >
         <a
-          href="#top"
+          href={chapter ? "/" : "#top"}
           className="flex min-w-0 items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-foreground transition-colors hover:text-highlight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           onClick={() => setOpen(false)}
         >
@@ -31,7 +31,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link story-link">
+            <a key={link.href} href={chapter ? `/${link.href}` : link.href} className="nav-link story-link">
               {link.label}
             </a>
           ))}
@@ -55,7 +55,7 @@ export function SiteHeader() {
             {links.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={chapter ? `/${link.href}` : link.href}
                 className="border-b border-border py-4 font-sans text-sm uppercase tracking-[0.16em] text-foreground last:border-0"
                 onClick={() => setOpen(false)}
               >

@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JourneyBeginningRouteImport } from './routes/journey.beginning'
+import { Route as JourneyCivilizationRouteImport } from './routes/journey.civilization'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JourneyBeginningRoute = JourneyBeginningRouteImport.update({
+  id: '/journey/beginning',
+  path: '/journey/beginning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyCivilizationRoute = JourneyCivilizationRouteImport.update({
+  id: '/journey/civilization',
+  path: '/journey/civilization',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/journey/beginning': typeof JourneyBeginningRoute
+  '/journey/civilization': typeof JourneyCivilizationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/journey/beginning': typeof JourneyBeginningRoute
+  '/journey/civilization': typeof JourneyCivilizationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/journey/beginning': typeof JourneyBeginningRoute
+  '/journey/civilization': typeof JourneyCivilizationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/journey/beginning' | '/journey/civilization'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/journey/beginning' | '/journey/civilization'
+  id: '__root__' | '/' | '/journey/beginning' | '/journey/civilization'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JourneyBeginningRoute: typeof JourneyBeginningRoute
+  JourneyCivilizationRoute: typeof JourneyCivilizationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journey/beginning': {
+      id: '/journey/beginning'
+      path: '/journey/beginning'
+      fullPath: '/journey/beginning'
+      preLoaderRoute: typeof JourneyBeginningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey/civilization': {
+      id: '/journey/civilization'
+      path: '/journey/civilization'
+      fullPath: '/journey/civilization'
+      preLoaderRoute: typeof JourneyCivilizationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JourneyBeginningRoute: JourneyBeginningRoute,
+  JourneyCivilizationRoute: JourneyCivilizationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
