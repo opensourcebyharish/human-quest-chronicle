@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JourneyBeginningRouteImport } from './routes/journey.beginning'
+import { Route as JourneyBeyondRouteImport } from './routes/journey.beyond'
 import { Route as JourneyCivilizationRouteImport } from './routes/journey.civilization'
+import { Route as JourneyDigitalRouteImport } from './routes/journey.digital'
+import { Route as JourneyDiscoveryRouteImport } from './routes/journey.discovery'
+import { Route as JourneyFutureRouteImport } from './routes/journey.future'
+import { Route as JourneyIndustrialRouteImport } from './routes/journey.industrial'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +28,110 @@ const JourneyBeginningRoute = JourneyBeginningRouteImport.update({
   path: '/journey/beginning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JourneyBeyondRoute = JourneyBeyondRouteImport.update({
+  id: '/journey/beyond',
+  path: '/journey/beyond',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JourneyCivilizationRoute = JourneyCivilizationRouteImport.update({
   id: '/journey/civilization',
   path: '/journey/civilization',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyDigitalRoute = JourneyDigitalRouteImport.update({
+  id: '/journey/digital',
+  path: '/journey/digital',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyDiscoveryRoute = JourneyDiscoveryRouteImport.update({
+  id: '/journey/discovery',
+  path: '/journey/discovery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyFutureRoute = JourneyFutureRouteImport.update({
+  id: '/journey/future',
+  path: '/journey/future',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyIndustrialRoute = JourneyIndustrialRouteImport.update({
+  id: '/journey/industrial',
+  path: '/journey/industrial',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/journey/beginning': typeof JourneyBeginningRoute
+  '/journey/beyond': typeof JourneyBeyondRoute
   '/journey/civilization': typeof JourneyCivilizationRoute
+  '/journey/digital': typeof JourneyDigitalRoute
+  '/journey/discovery': typeof JourneyDiscoveryRoute
+  '/journey/future': typeof JourneyFutureRoute
+  '/journey/industrial': typeof JourneyIndustrialRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/journey/beginning': typeof JourneyBeginningRoute
+  '/journey/beyond': typeof JourneyBeyondRoute
   '/journey/civilization': typeof JourneyCivilizationRoute
+  '/journey/digital': typeof JourneyDigitalRoute
+  '/journey/discovery': typeof JourneyDiscoveryRoute
+  '/journey/future': typeof JourneyFutureRoute
+  '/journey/industrial': typeof JourneyIndustrialRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/journey/beginning': typeof JourneyBeginningRoute
+  '/journey/beyond': typeof JourneyBeyondRoute
   '/journey/civilization': typeof JourneyCivilizationRoute
+  '/journey/digital': typeof JourneyDigitalRoute
+  '/journey/discovery': typeof JourneyDiscoveryRoute
+  '/journey/future': typeof JourneyFutureRoute
+  '/journey/industrial': typeof JourneyIndustrialRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/journey/beginning' | '/journey/civilization'
+  fullPaths:
+    | '/'
+    | '/journey/beginning'
+    | '/journey/beyond'
+    | '/journey/civilization'
+    | '/journey/digital'
+    | '/journey/discovery'
+    | '/journey/future'
+    | '/journey/industrial'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/journey/beginning' | '/journey/civilization'
-  id: '__root__' | '/' | '/journey/beginning' | '/journey/civilization'
+  to:
+    | '/'
+    | '/journey/beginning'
+    | '/journey/beyond'
+    | '/journey/civilization'
+    | '/journey/digital'
+    | '/journey/discovery'
+    | '/journey/future'
+    | '/journey/industrial'
+  id:
+    | '__root__'
+    | '/'
+    | '/journey/beginning'
+    | '/journey/beyond'
+    | '/journey/civilization'
+    | '/journey/digital'
+    | '/journey/discovery'
+    | '/journey/future'
+    | '/journey/industrial'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   JourneyBeginningRoute: typeof JourneyBeginningRoute
+  JourneyBeyondRoute: typeof JourneyBeyondRoute
   JourneyCivilizationRoute: typeof JourneyCivilizationRoute
+  JourneyDigitalRoute: typeof JourneyDigitalRoute
+  JourneyDiscoveryRoute: typeof JourneyDiscoveryRoute
+  JourneyFutureRoute: typeof JourneyFutureRoute
+  JourneyIndustrialRoute: typeof JourneyIndustrialRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +150,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneyBeginningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journey/beyond': {
+      id: '/journey/beyond'
+      path: '/journey/beyond'
+      fullPath: '/journey/beyond'
+      preLoaderRoute: typeof JourneyBeyondRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journey/civilization': {
       id: '/journey/civilization'
       path: '/journey/civilization'
       fullPath: '/journey/civilization'
       preLoaderRoute: typeof JourneyCivilizationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey/digital': {
+      id: '/journey/digital'
+      path: '/journey/digital'
+      fullPath: '/journey/digital'
+      preLoaderRoute: typeof JourneyDigitalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey/discovery': {
+      id: '/journey/discovery'
+      path: '/journey/discovery'
+      fullPath: '/journey/discovery'
+      preLoaderRoute: typeof JourneyDiscoveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey/future': {
+      id: '/journey/future'
+      path: '/journey/future'
+      fullPath: '/journey/future'
+      preLoaderRoute: typeof JourneyFutureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey/industrial': {
+      id: '/journey/industrial'
+      path: '/journey/industrial'
+      fullPath: '/journey/industrial'
+      preLoaderRoute: typeof JourneyIndustrialRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +198,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   JourneyBeginningRoute: JourneyBeginningRoute,
+  JourneyBeyondRoute: JourneyBeyondRoute,
   JourneyCivilizationRoute: JourneyCivilizationRoute,
+  JourneyDigitalRoute: JourneyDigitalRoute,
+  JourneyDiscoveryRoute: JourneyDiscoveryRoute,
+  JourneyFutureRoute: JourneyFutureRoute,
+  JourneyIndustrialRoute: JourneyIndustrialRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
