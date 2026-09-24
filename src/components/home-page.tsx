@@ -4,36 +4,40 @@ import futureImage from "@/assets/chapter-future.jpg";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
 import { chapters, milestones } from "@/content/home";
+import { useCinematicMotion } from "@/hooks/use-cinematic-motion";
 
 export function HomePage() {
+  useCinematicMotion();
+
   return (
     <main id="top" className="overflow-clip bg-background text-foreground">
       <section className="relative min-h-[720px] overflow-hidden lg:min-h-screen" aria-labelledby="hero-title">
         <img
+          data-parallax="hero"
           src={heroImage}
           alt="Humanity's journey from fire and civilization to industry and space"
           width={1920}
           height={1088}
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="hero-background absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="cinematic-overlay absolute inset-0" />
         <SiteHeader />
         <div className="relative z-10 mx-auto flex min-h-[720px] max-w-screen-2xl flex-col justify-end px-5 pb-14 pt-32 sm:px-8 lg:min-h-screen lg:px-12 lg:pb-16">
-          <p className="mb-5 font-sans text-xs uppercase tracking-[0.24em] text-highlight sm:text-sm">
+          <p className="hero-enter hero-kicker mb-5 font-sans text-xs uppercase tracking-[0.24em] text-highlight sm:text-sm">
             A journey through the human story
           </p>
-          <h1 id="hero-title" className="max-w-6xl font-display text-6xl leading-[0.88] sm:text-8xl lg:text-[9rem]">
+          <h1 id="hero-title" className="hero-enter hero-title max-w-6xl font-display text-6xl leading-[0.88] sm:text-8xl lg:text-[9rem]">
             THE HUMAN<br />QUEST
           </h1>
-          <div className="mt-8 grid gap-8 border-t border-foreground/20 pt-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end lg:mt-10">
+          <div className="hero-enter hero-details mt-8 grid gap-8 border-t border-foreground/20 pt-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end lg:mt-10">
             <p className="max-w-xl font-display text-2xl leading-snug text-foreground/85 sm:text-3xl">
               From the first spark of curiosity to the edge of the cosmos.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button variant="museum" size="xl" asChild>
+              <Button variant="museum" size="xl" className="cinematic-button" asChild>
                 <a href="#journey">Begin the journey <ArrowDown /></a>
               </Button>
-              <Button variant="museumOutline" size="xl" asChild>
+              <Button variant="museumOutline" size="xl" className="cinematic-button" asChild>
                 <a href="#timeline">Explore the timeline</a>
               </Button>
             </div>
@@ -43,8 +47,8 @@ export function HomePage() {
 
       <section className="section-space mx-auto max-w-7xl px-5 sm:px-8 lg:px-12" aria-labelledby="introduction-title">
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
-          <p className="section-label">Prologue / The question</p>
-          <div>
+          <p className="section-label" data-reveal="left">Prologue / The question</p>
+          <div data-reveal="right">
             <h2 id="introduction-title" className="font-display text-4xl leading-tight sm:text-6xl lg:text-7xl">
               Humanity has always looked beyond what it already knows.
             </h2>
@@ -64,24 +68,24 @@ export function HomePage() {
       <section id="journey" className="border-y border-border bg-surface scroll-mt-0" aria-labelledby="journey-title">
         <div className="section-space mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-12">
           <div className="mb-14 grid gap-7 lg:grid-cols-2 lg:items-end">
-            <div>
+            <div data-reveal="left">
               <p className="section-label">The journey / Seven chapters</p>
               <h2 id="journey-title" className="mt-5 font-display text-5xl sm:text-7xl">A story still being written.</h2>
             </div>
-            <p className="max-w-xl text-base leading-8 text-muted-foreground lg:justify-self-end">
+            <p className="max-w-xl text-base leading-8 text-muted-foreground lg:justify-self-end" data-reveal="right">
               Follow the turning points that changed not only how humanity lived, but how we understood our place in existence.
             </p>
           </div>
 
           <div className="divide-y divide-border border-y border-border">
             {chapters.map((chapter) => (
-              <article key={chapter.number} className="chapter-row group grid gap-6 py-8 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-center lg:grid-cols-[5rem_minmax(0,1fr)_20rem_auto]">
-                <span className="font-sans text-xs tracking-[0.18em] text-highlight">{chapter.number}</span>
-                <div className="min-w-0">
+              <article key={chapter.number} data-reveal="up" style={{ "--reveal-delay": `${Math.min(Number(chapter.number) - 1, 4) * 55}ms` } as React.CSSProperties} className="chapter-row group grid gap-6 py-8 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-center lg:grid-cols-[5rem_minmax(0,1fr)_20rem_auto]">
+                <span className="chapter-number font-sans text-xs tracking-[0.18em] text-highlight">{chapter.number}</span>
+                <div className="chapter-copy min-w-0">
                   <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl">{chapter.title}</h3>
                   <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground lg:hidden">{chapter.description}</p>
                 </div>
-                <div className="relative hidden aspect-[5/3] overflow-hidden lg:block">
+                <div className="chapter-image relative hidden aspect-[5/3] overflow-hidden lg:block">
                   <img src={chapter.image} alt={chapter.alt} width={1200} height={912} loading="lazy" className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
                 </div>
                 <a href="#timeline" className="explore-link" aria-label={`Explore ${chapter.title}`}>
@@ -96,15 +100,15 @@ export function HomePage() {
       <section id="timeline" className="section-space scroll-mt-0" aria-labelledby="timeline-title">
         <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-24">
-            <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="lg:sticky lg:top-28 lg:self-start" data-reveal="left">
               <p className="section-label">Featured timeline</p>
               <h2 id="timeline-title" className="mt-5 font-display text-5xl sm:text-7xl">Moments that moved us forward.</h2>
               <p className="mt-7 max-w-md leading-7 text-muted-foreground">A selection of thresholds across millions of years. The complete interactive timeline is coming in a future chapter.</p>
             </div>
-            <ol className="relative border-l border-border">
+            <ol className="timeline-list relative" data-reveal="line">
               {milestones.map((milestone, index) => (
-                <li key={milestone.title} className="group relative grid gap-3 border-b border-border py-8 pl-7 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8 sm:py-10 sm:pl-10">
-                  <span className="absolute -left-[5px] top-10 size-[9px] rounded-full border border-highlight bg-background transition-transform group-hover:scale-150" />
+                <li key={milestone.title} data-reveal="right" style={{ "--reveal-delay": `${Math.min(index, 5) * 60}ms` } as React.CSSProperties} className="timeline-item group relative grid gap-3 border-b border-border py-8 pl-7 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8 sm:py-10 sm:pl-10">
+                  <span className="timeline-point absolute -left-[4px] top-10 size-[9px] rounded-full border border-highlight bg-background" />
                   <time className="font-sans text-xs uppercase tracking-[0.15em] text-highlight">{milestone.era}</time>
                   <div>
                     <h3 className="font-display text-2xl sm:text-3xl"><span className="mr-3 text-muted-foreground/40">{String(index + 1).padStart(2, "0")}</span>{milestone.title}</h3>
@@ -118,14 +122,14 @@ export function HomePage() {
       </section>
 
       <section id="future" className="relative min-h-[680px] overflow-hidden scroll-mt-0" aria-labelledby="future-title">
-        <img src={futureImage} alt="Industrial machinery, computing technology, and an astronaut facing Earth" width={1200} height={912} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <img data-parallax="closing" src={futureImage} alt="Industrial machinery, computing technology, and an astronaut facing Earth" width={1200} height={912} loading="lazy" className="closing-background absolute inset-0 h-full w-full object-cover" />
         <div className="closing-overlay absolute inset-0" />
-        <div className="relative z-10 mx-auto flex min-h-[680px] max-w-screen-2xl flex-col justify-end px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="relative z-10 mx-auto flex min-h-[680px] max-w-screen-2xl flex-col justify-end px-5 py-16 sm:px-8 lg:px-12 lg:py-24" data-reveal="cinematic">
           <p className="section-label text-highlight">Epilogue / The frontier</p>
           <h2 id="future-title" className="mt-5 max-w-5xl font-display text-6xl leading-[0.95] sm:text-8xl lg:text-[8rem]">THE QUEST CONTINUES</h2>
           <div className="mt-8 grid gap-8 border-t border-foreground/20 pt-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
             <p className="max-w-2xl text-base leading-7 text-foreground/80 sm:text-lg">We began by looking at the world around us. Then we learned to look beyond it. Now we are beginning to look beyond our planet.</p>
-            <Button variant="museum" size="xl" asChild><a href="#journey">Continue the journey <ArrowRight /></a></Button>
+            <Button variant="museum" size="xl" className="cinematic-button" asChild><a href="#journey">Continue the journey <ArrowRight /></a></Button>
           </div>
         </div>
       </section>

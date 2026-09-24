@@ -31,7 +31,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link">
+            <a key={link.href} href={link.href} className="nav-link story-link">
               {link.label}
             </a>
           ))}
